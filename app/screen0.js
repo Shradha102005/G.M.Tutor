@@ -1,14 +1,14 @@
 // app/screen0.js
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
 import { useRouter } from "expo-router";
+import { useState } from 'react';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 export default function Screen0() {
   const [selectedSection, setSelectedSection] = useState('intro');
@@ -52,8 +52,7 @@ export default function Screen0() {
             { key: 'def1', label: 'Important Definitions' },
             { key: 'def2', label: 'Important Definitions – contd...' },
             { key: 'def3', label: 'Important Definitions – contd...' },
-            { key: 'gc601a', label: 'Description on G.M. Counting system GC601A' },
-            { key: 'gc602a', label: 'Description on G.M. Counting system GC602A' },
+            { key: 'gc603t', label: 'Description on G.M. Counting system GC603T' },
             { key: 'features', label: 'Important features' },
 
             { key: 'stand', label: 'Stand for G.M. Detector' },
@@ -123,13 +122,13 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>OPERATING CHARACTERISTICS:</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Starting Voltage (Vs):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Starting Voltage (Vs):</Text>
               <Text style={styles.paragraph}>
                 This is the lowest voltage applied to a G.M. Tube at which pulses just appear across the
                 anode resistor (see Fig. 4) and unit starts counting.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Plateau:</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Plateau:</Text>
               <Text style={styles.paragraph}>
                 This is the section of the GM characteristic curve constructed with counting rate versus
                 applied voltage (with constant irradiation) over which the counting rate is substantially
@@ -137,32 +136,32 @@ export default function Screen0() {
                 counting rate of approximately 200 counts. (i.e. 200 CPS)
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Plateau Threshold Voltage (V1):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Plateau Threshold Voltage (V1):</Text>
               <Text style={styles.paragraph}>
                 This is the lowest applied voltage which corresponds to the start of the plateau for the stated
                 sensitivity of the measuring circuit. See Fig. 4. {'\n'}
-                <Text style={{fontWeight:'700'}}>Plateau Length:</Text> This is the range of applied voltage over which the plateau region
+                <Text style={{ fontWeight: '700' }}>Plateau Length:</Text> This is the range of applied voltage over which the plateau region
                 extends. See Fig. 4.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Upper Threshold Voltage (V2):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Upper Threshold Voltage (V2):</Text>
               <Text style={styles.paragraph}>
                 This is the higher voltage up to which plateau extends, beyond which count rate increases
                 with increase in applied voltage.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Plateau Slope:</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Plateau Slope:</Text>
               <Text style={styles.paragraph}>
                 This is the change in counting rate over the plateau length, expressed in % per volt. See Fig. 4.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Recommended Supply Voltage (Vo): (Operating Voltage)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Recommended Supply Voltage (Vo): (Operating Voltage)</Text>
               <Text style={styles.paragraph}>
                 This is the supply voltage at which the G.M. Tube should preferably be used. This voltage is
                 normally chosen to be in the middle of the plateau. See Fig. 4.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Background (BG):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Background (BG):</Text>
               <Text style={styles.paragraph}>
                 This is the counting rate measured in the absence of the radiation source. The BG is due to
                 cosmic rays and any active sources in the experimental room.
@@ -175,25 +174,25 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>NOTES :</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Dead Time (Td):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Dead Time (Td):</Text>
               <Text style={styles.paragraph}>
                 This is the time interval, after the initiation of a discharge resulting in a normal pulse, during
                 which the G.M. Tube is insensitive to further ionizing events. See Fig. 5.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Resolution (resolving) time (TR):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Resolution (resolving) time (TR):</Text>
               <Text style={styles.paragraph}>
                 This is the minimum time interval between two distinct ionizing events which enables both to
                 be counted independently or separately. See Fig. 5.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Recovery Time (Tre):</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Recovery Time (Tre):</Text>
               <Text style={styles.paragraph}>
                 This is the minimum time interval between the initiation of a normal size pulse and the
                 initiation of the next pulse of normal size. See Fig. 5.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Anode resistor:</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Anode resistor:</Text>
               <Text style={styles.paragraph}>
                 Normally the tube should be operated with an anode resistor of the value indicated in the
                 measuring circuit, or higher. Decreasing the value of the anode resistor not only decreases
@@ -234,7 +233,7 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>Notes contd..</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>
                 Maximum Counting Rate
               </Text>
               <Text style={styles.paragraph}>
@@ -243,7 +242,7 @@ export default function Screen0() {
                 in the linear part of the counting rate/dose rate curve.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>
                 Tube sensitivity at extremely high dose rates
               </Text>
               <Text style={styles.paragraph}>
@@ -256,7 +255,7 @@ export default function Screen0() {
                 continuously indicates saturation.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>
                 Dead Time Losses
               </Text>
               <Text style={styles.paragraph}>
@@ -271,7 +270,7 @@ export default function Screen0() {
                 500 counts/s.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>
                 Background
               </Text>
               <Text style={styles.paragraph}>
@@ -300,21 +299,21 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>Life</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Storage life</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Storage life</Text>
               <Text style={styles.paragraph}>
                 If stored in a cool dry place, free from continuous or severe vibration,
                 there is hardly any deterioration in tube characteristics. A storage life
                 of years is not unusual.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Warning</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Warning</Text>
               <Text style={styles.paragraph}>
                 Generally, life end of a G.M. tube is indicated by an increasing slope
                 and a shorter plateau. For older tubes, operation is recommended at the
                 first third of the plateau.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Operational life</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Operational life</Text>
               <Text style={styles.paragraph}>
                 The operational life is expressed in total counts (discharges). The
                 quenching gas, ionized during discharge, should recombine; however,
@@ -342,31 +341,31 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>Important Definitions</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Absorbed dose</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Absorbed dose</Text>
               <Text style={styles.paragraph}>
                 Energy transferred to a material by ionising radiation per unit mass.
                 Unit: J·kg⁻¹; Name of unit: Gray (see also Rad).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Activity</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Activity</Text>
               <Text style={styles.paragraph}>
                 Measurement of quantity of radioactive material (transformations per
                 unit time). Unit: s⁻¹; Name of unit: Becquerel (see also Curie).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Alpha decay</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Alpha decay</Text>
               <Text style={styles.paragraph}>
                 Radioactive conversion with emission of an alpha particle, reducing Z by 2
                 and A by 4; occurs primarily for heavy nuclides (Z &gt; 82).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Alpha radiation</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Alpha radiation</Text>
               <Text style={styles.paragraph}>
                 High-energy helium (⁴He) nuclei emitted during alpha disintegration;
                 discrete initial energies characteristic of the nuclide.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Becquerel (Bq)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Becquerel (Bq)</Text>
               <Text style={styles.paragraph}>
                 SI unit of activity: one disintegration per second.
               </Text>
@@ -376,25 +375,25 @@ export default function Screen0() {
               <Text style={styles.paragraph}>1 GBq = 27×10⁻³ Ci = 27 mCi</Text>
               <Text style={styles.paragraph}>1 TBq = 27 Ci      = 27 Ci</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Beta decay</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Beta decay</Text>
               <Text style={styles.paragraph}>
                 Conversion with emission of β⁻ (electron) or β⁺ (positron).
                 β⁻: n → p + e⁻ + ν̄; β⁺: p → n + e⁺ + ν.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Beta Radiation</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Beta Radiation</Text>
               <Text style={styles.paragraph}>
                 Radiation of electrons (negative or positive) from nuclei; spectrum is
                 continuous up to a maximum (beta end-point energy).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Bremsstrahlung</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Bremsstrahlung</Text>
               <Text style={styles.paragraph}>
                 Radiation due to acceleration/deceleration of charged particles in
                 atomic Coulomb fields.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Curie (Ci)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Curie (Ci)</Text>
               <Text style={styles.paragraph}>
                 Derived unit of activity. 1 Ci = 3.7 × 10¹⁰ disintegrations per second.
               </Text>
@@ -411,64 +410,64 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>Important Definitions – contd...</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Dose</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Dose</Text>
               <Text style={styles.paragraph}>
                 See absorbed dose, exposure dose, and dose equivalent.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Dose equivalent</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Dose equivalent</Text>
               <Text style={styles.paragraph}>
                 Radiation protection term: absorbed dose × quality factor.
                 Unit: J·kg⁻¹; Name of unit: Sievert (see also Rem).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Dose rate</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Dose rate</Text>
               <Text style={styles.paragraph}>Dose absorbed per unit time.</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Electron radiation</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Electron radiation</Text>
               <Text style={styles.paragraph}>
                 Emission consisting of negatively or positively charged electrons.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Exposure dose</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Exposure dose</Text>
               <Text style={styles.paragraph}>
                 Ratio of electric charge of ions (of one polarity) formed in air to mass of
                 air. Unit: C·kg⁻¹ (see also Roentgen).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Gamma Radiation</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Gamma Radiation</Text>
               <Text style={styles.paragraph}>
                 Photon radiation emitted by excited atomic nuclei; gamma and X-rays are
                 both electromagnetic, distinguished by mode of generation.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Gray (Gy)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Gray (Gy)</Text>
               <Text style={styles.paragraph}>
                 SI unit of absorbed dose. 1 Gy = 1 J·kg⁻¹ = 100 Rad.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Half–thickness</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Half–thickness</Text>
               <Text style={styles.paragraph}>
                 Thickness of material that reduces intensity of initial radiation by a factor
                 of two.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Ionising radiation</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Ionising radiation</Text>
               <Text style={styles.paragraph}>
                 Radiation consisting of particles capable of ionising a gas.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Isotopes</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Isotopes</Text>
               <Text style={styles.paragraph}>
                 Nuclides with the same atomic number but different atomic weights.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Mass per unit area</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Mass per unit area</Text>
               <Text style={styles.paragraph}>
                 Product of density of a material and its thickness.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Nuclide</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Nuclide</Text>
               <Text style={styles.paragraph}>
                 Neutral atoms characterized by specific numbers of protons (Z) and
                 neutrons (N) in the nucleus.
@@ -481,48 +480,48 @@ export default function Screen0() {
             <>
               <Text style={styles.sectionTitle}>Important Definitions – contd...</Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Quality factor</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Quality factor</Text>
               <Text style={styles.paragraph}>
                 Factor allowing for different biological effects of various radiations and energies.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Rad (Radiation Absorbed Dose)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Rad (Radiation Absorbed Dose)</Text>
               <Text style={styles.paragraph}>
                 Old unit of absorbed dose. 1 Rad = 0.01 J·kg⁻¹ (= 100 ergs/g).
                 All absorbed-dose measurements depend on medium and radiation level.
                 1 R ≈ 0.871 Rad in air.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>RBE (Relative Biological Effectiveness)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>RBE (Relative Biological Effectiveness)</Text>
               <Text style={styles.paragraph}>
                 Biological effect depends on energy absorbed and radiation type. RBE is a
                 weighting factor: (dose of 200 keV γ-rays giving a given effect) ÷ (dose of
                 radiation of energy E giving the same effect).
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Radioactivity</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Radioactivity</Text>
               <Text style={styles.paragraph}>
                 Property of certain nuclides to emit radiation due to spontaneous transitions.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Rem (Roentgen Equivalent Man)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Rem (Roentgen Equivalent Man)</Text>
               <Text style={styles.paragraph}>
                 Early unit for biological effect on living tissue, accounting for radiation type.
                 Rem dose = Rad dose × RBE.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Roentgen-R</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Roentgen-R</Text>
               <Text style={styles.paragraph}>
                 Old unit measuring radiation by its ability to ionise air. One Roentgen
                 releases a charge of 258 μC per kilogram of air.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>Sievert (Sv)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>Sievert (Sv)</Text>
               <Text style={styles.paragraph}>
                 SI unit for biological effect on living tissue; 1 Sv = 100 Rem.
               </Text>
 
-              <Text style={[styles.paragraph, {fontWeight: '700'}]}>H*(10)</Text>
+              <Text style={[styles.paragraph, { fontWeight: '700' }]}>H*(10)</Text>
               <Text style={styles.paragraph}>
                 “H-Star-Ten”: Ambient Dose Equivalent, applicable to strongly penetrating
                 radiation in environmental/area monitoring; relates to dose at 10 mm
@@ -531,206 +530,188 @@ export default function Screen0() {
             </>
           )}
 
-          {/* GC601A DESCRIPTION */}
-{selectedSection === 'gc601a' && (
-  <>
-    <Text style={styles.sectionTitle}>Description on G.M. Counting system GC601A</Text>
-    <Text style={styles.paragraph}>
-      Nucleonix Systems offers two models of G.M. Counting Systems: an economy model GC601A
-      with optimal features and the GC602A with more advanced features. GC601A is an Advanced
-      Technology–based, economy model designed around an 8-bit microcontroller. With accessories,
-      it is ideal for teaching/demonstrating various G.M. experiments in Experimental Physics labs
-      for U.G./P.G. Science and Engineering students. Other streams such as Radiation Physics,
-      Radiochemistry, Radiation Biology and Agricultural Sciences can also use this system.
-    </Text>
-    <Text style={styles.paragraph}>
-      This counting system can be used for carrying out a number of Nuclear Physics experiments.
-    </Text>
+          {/* GC603T DESCRIPTION */}
+          {selectedSection === 'gc603t' && (
+            <>
+              <Text style={styles.sectionTitle}>Description on G.M. Counting system GC603T</Text>
 
-    {/* GC601A front & rear panel image */}
-    <Image
-      source={require('../assets/images/601.jpeg')}
-      style={{
-        width: 900,
-        height: 300,
-        alignSelf: 'center',
-        marginVertical: 10,
-        resizeMode: 'contain',
-      }}
-    />
-  </>
-)}
+              <Text style={styles.paragraph}>
+                The GM Counter Smart Card with Tablet is a microcontroller-based radiation counting system designed for accurate and reliable measurement of radiation events. The unit incorporates a built-in adjustable high-voltage supply for connecting to a variety of Geiger-Müller (G.M.) detectors.
+              </Text>
+              <Text style={styles.paragraph}>
+                The system features integrated ADC (Analog-to-Digital Converter) and DAC (Digital-to-Analog Converter) functions, enabling precise signal processing, measurement, and control. It also includes built-in counting, timing, data storage, detector monitoring, and calibration functions. The high-voltage output can be conveniently adjusted and controlled through commands from the Android tablet application.
+              </Text>
+              <Text style={styles.paragraph}>
+                Measuring parameters include preset count values, count rate, high-voltage settings, and system status are displayed and controlled through the Android tablet application.
+              </Text>
+              <Text style={styles.paragraph}>
+                Wireless communication between the GM Counter and the Android tablet is established through Bluetooth technology, allowing real-time data transfer, monitoring, configuration, and high-voltage adjustment without the need for physical cables.
+              </Text>
+              <Text style={styles.paragraph}>
+                The compact design, advanced electronics, built-in processing capabilities, and user-friendly tablet interface make the system suitable for laboratory experiments, educational purposes, and advanced nuclear radiation monitoring applications in a nuclear plants or environmental survey labs etc.. with appropriate detectors
+              </Text>
 
+              <Text style={[styles.paragraph, { fontWeight: '700', marginTop: 8 }]}>Important Features of GM Counter smart card with Android Tablet</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Compact, reliable, and suitable for laboratory experiments involving radiation detection and counting.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Android tablet-based display for monitoring high voltage, preset time, count value, count rate, and other operating parameters.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} User-friendly Android tablet application for system operation, parameter configuration, data acquisition, and real-time monitoring of measurement results.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Adjustable high-voltage supply from 0 to 1200 V DC with a maximum current of 0.5 mA and ripple less than 20 mV.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Maximum counting capacity of 999,999 counts.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Programmable timer with a preset range of 1 to 9,999 seconds.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} MHV connector for connecting to the G.M. detector for obtaining pulse output.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Data can be transferred to a PC through a USB Type-C interface for storage, analysis, and report generation.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Supports communication with Android applications for data viewing, logging, and management.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Both GM counter smart card & Android tab work on 5volts power supply</Text>
 
-          {/* GC602A DESCRIPTION */}
-{selectedSection === 'gc602a' && (
-  <>
-    <Text style={styles.sectionTitle}>Description on G.M. Counting system GC602A</Text>
-    <Text style={styles.paragraph}>
-      Geiger Counting System type GC602A is an Advanced Technology–based, versatile,
-      integral counting system designed around an 8-bit microcontroller chip. It is highly
-      recommended for research work, while also being very useful for academic teaching.
-      Together with a wide end-window G.M. Tube (e.g., GM125) and a Lead Castle, it makes
-      an excellent Beta Counting System for swipe sample counting in Health Physics Labs.
-    </Text>
-    <Text style={styles.paragraph}>
-      This counting system is useful for carrying out a number of Nuclear Physics experiments.
-    </Text>
+              {/* GC603T front & rear panel image */}
+              <Image
+                source={require('../assets/images/602.jpeg')}
+                style={{
+                  width: 900,
+                  height: 300,
+                  alignSelf: 'center',
+                  marginVertical: 10,
+                  resizeMode: 'contain',
+                }}
+              />
+            </>
+          )}
 
-    {/* GC602A front & rear panel image */}
-    <Image
-      source={require('../assets/images/602.jpeg')}
-      style={{
-        width: 900,
-        height: 300,
-        alignSelf: 'center',
-        marginVertical: 10,
-        resizeMode: 'contain',
-      }}
-    />
-  </>
-)}
-
-          {/* IMPORTANT FEATURES (both models) */}
+          {/* IMPORTANT FEATURES */}
           {selectedSection === 'features' && (
             <>
-              <Text style={styles.sectionTitle}>Important features</Text>
-              <Text style={styles.paragraph}>{'\u2022'} High voltage output: (0 to 1500 V) @ 2 mA, ripple &lt; 20 mV.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} Visual display: 16×2 LCD dot-matrix character display indicates HV, preset time, time counts, and other parameters.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} Counts capacity: 999999 counts.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} Preset time: (1–9999) sec.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} User interface: Front-panel keypad (START, STOP, PROG, STORE, INC(s), DEC(t)).</Text>
-              <Text style={styles.paragraph}>{'\u2022'} G.M. pulse output: Rear-panel BNC socket (inverted output).</Text>
-              <Text style={styles.paragraph}>{'\u2022'} Power: 220 V ±10% A.C., 50 Hz.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} Memory storage: Built-in memory to store up to 1000 readings.</Text>
-
-              <Text style={[styles.paragraph, {fontWeight: '700', marginTop: 6}]}>
-                Additional features available on GC602A only:
-              </Text>
-              <Text style={styles.paragraph}>{'\u2022'} Printer port (Centronics): Built-in port for data printing.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} Paralysis time: Variable paralysis time OFF, 250, 350 &amp; 550 μsec.</Text>
-              <Text style={styles.paragraph}>{'\u2022'} RS232C: Built-in serial port for data communication to PC.</Text>
+              <Text style={styles.sectionTitle}>Important Features of GM Counter smart card with Android Tablet</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Compact, reliable, and suitable for laboratory experiments involving radiation detection and counting.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Android tablet-based display for monitoring high voltage, preset time, count value, count rate, and other operating parameters.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} User-friendly Android tablet application for system operation, parameter configuration, data acquisition, and real-time monitoring of measurement results.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Adjustable high-voltage supply from 0 to 1200 V DC with a maximum current of 0.5 mA and ripple less than 20 mV.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Maximum counting capacity of 999,999 counts.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Programmable timer with a preset range of 1 to 9,999 seconds.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} MHV connector for connecting to the G.M. detector for obtaining pulse output.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Data can be transferred to a PC through a USB Type-C interface for storage, analysis, and report generation.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Supports communication with Android applications for data viewing, logging, and management.</Text>
+              <Text style={styles.paragraph}>{'\u2022'} Both GM counter smart card & Android tab work on 5volts power supply</Text>
             </>
           )}
 
           {/* STAND FOR G.M. DETECTOR */}
-{selectedSection === 'stand' && (
-  <>
-    <Text style={styles.sectionTitle}>Stand for G.M. Detector</Text>
+          {selectedSection === 'stand' && (
+            <>
+              <Text style={styles.sectionTitle}>Stand for G.M. Detector</Text>
 
-    {/* Stand photo */}
-    <Image
-      source={require('../assets/images/stand.jpeg')}
-      style={{
-        width: 450,
-        height: 300,
-        alignSelf: 'center',
-        marginVertical: 10,
-        resizeMode: 'contain',
-      }}
-    />
+              {/* Stand photo */}
+              <Image
+                source={require('../assets/images/stand.jpeg')}
+                style={{
+                  width: 450,
+                  height: 300,
+                  alignSelf: 'center',
+                  marginVertical: 10,
+                  resizeMode: 'contain',
+                }}
+              />
 
-    <Text style={styles.paragraph}>
-      Stand for G.M. tube type SG200 has been designed to hold PVC-enclosed End Window G.M.
-      tube, as shown in the picture. This stand can be housed inside lead shielding if required. It
-      has both sample and absorber trays. The position of these trays can be adjusted from the end
-      window of the detector. The stand, made of acrylic sheet, is precisely milled for sliding-in of
-      sample and absorber trays.
-    </Text>
-    <Text style={styles.paragraph}>
-      The sample tray is designed to hold planchets or disc-type radioactive standard sources
-      (Beta or Gamma). Aluminium absorber discs can be interposed between the source and the
-      detector to attenuate the radiation as seen by the detector.
-    </Text>
-    <Text style={styles.paragraph}>
-      A captive screw holds the detector PVC tube at any height. To increase the distance between
-      the end window and source, one can lift the PVC tube further up, which can be held by the
-      captive screw.
-    </Text>
-  </>
-)}
+              <Text style={styles.paragraph}>
+                Stand for G.M. tube type SG200 has been designed to hold PVC-enclosed End Window G.M.
+                tube, as shown in the picture. This stand can be housed inside lead shielding if required. It
+                has both sample and absorber trays. The position of these trays can be adjusted from the end
+                window of the detector. The stand, made of acrylic sheet, is precisely milled for sliding-in of
+                sample and absorber trays.
+              </Text>
+              <Text style={styles.paragraph}>
+                The sample tray is designed to hold planchets or disc-type radioactive standard sources
+                (Beta or Gamma). Aluminium absorber discs can be interposed between the source and the
+                detector to attenuate the radiation as seen by the detector.
+              </Text>
+              <Text style={styles.paragraph}>
+                A captive screw holds the detector PVC tube at any height. To increase the distance between
+                the end window and source, one can lift the PVC tube further up, which can be held by the
+                captive screw.
+              </Text>
+            </>
+          )}
 
 
           {/* SLIDING BENCH */}
-{selectedSection === 'slidingBench' && (
-  <>
-    
+          {selectedSection === 'slidingBench' && (
+            <>
 
-    {/* Sliding bench photo */}
-    <Image
-      source={require('../assets/images/bench.jpeg')}
-      style={{
-        width: 900,
-        height: 400,
-        alignSelf: 'center',
-        marginVertical: 10,
-        resizeMode: 'contain',
-      }}
-    />
 
-    <Text style={styles.paragraph}>
-      Sliding Bench for G.M. experiments (Type: SB201) consists of a bench with sliding grooves
-      and a graduated S.S. scale fixed on one side. The scale has graduations in cm and inches up
-      to 50 cm / 20 inches. There are three vertical sliding mounts for mounting an End Window
-      G.M. detector horizontally facing the absorber and source mounts.
-    </Text>
-    <Text style={styles.paragraph}>
-      Each of these mounts can be positioned along the slide scale to set the required distance
-      between the end window and the source with the absorber mount interposed between them.
-      The End Window detector is housed in a PVC enclosure with an MHV socket fixed onto it.
-    </Text>
-  </>
-)}
+              {/* Sliding bench photo */}
+              <Image
+                source={require('../assets/images/bench.jpeg')}
+                style={{
+                  width: 900,
+                  height: 400,
+                  alignSelf: 'center',
+                  marginVertical: 10,
+                  resizeMode: 'contain',
+                }}
+              />
+
+              <Text style={styles.paragraph}>
+                Sliding Bench for G.M. experiments (Type: SB201) consists of a bench with sliding grooves
+                and a graduated S.S. scale fixed on one side. The scale has graduations in cm and inches up
+                to 50 cm / 20 inches. There are three vertical sliding mounts for mounting an End Window
+                G.M. detector horizontally facing the absorber and source mounts.
+              </Text>
+              <Text style={styles.paragraph}>
+                Each of these mounts can be positioned along the slide scale to set the required distance
+                between the end window and the source with the absorber mount interposed between them.
+                The End Window detector is housed in a PVC enclosure with an MHV socket fixed onto it.
+              </Text>
+            </>
+          )}
 
 
           {selectedSection === "sourceKit" && (
-  <>
-    
+            <>
 
-    {/* TOP IMAGE — fo.jpg */}
-    <Image
-      source={require("../assets/images/fo.jpeg")}
-      style={{
-        width: "100%",
-        height: 700,
-        resizeMode: "contain",
-        marginTop: 10,
-        marginBottom: 25,   // extra spacing after image
-      }}
-    />
 
-    {/* TEXT WITH BIGGER HEADING */}
-    <Text style={[styles.paragraph, { marginVertical: 20 }]}>
-      <Text style={{ fontSize: 20, fontWeight: "800" }}>
-        Accessories for Geiger Counting System:
-      </Text>{" "}
-      GM120 is a Halogen-quenched End Window G.M. detector supplied by
-      Nucleonix. It is suitable for general-purpose GM counting applications
-      and all G.M. experiments. Its operating voltage is approximately 500 V.
-      It has a very wide plateau length and a plateau slope better than 6% per
-      100 V. The detector is supplied in a cylindrical PVC enclosure with MHV
-      socket arrangement for applying HV bias.
-    </Text>
+              {/* TOP IMAGE — fo.jpg */}
+              <Image
+                source={require("../assets/images/fo.jpeg")}
+                style={{
+                  width: "100%",
+                  height: 700,
+                  resizeMode: "contain",
+                  marginTop: 10,
+                  marginBottom: 25,   // extra spacing after image
+                }}
+              />
 
-    {/* BOTTOM IMAGE — tin.jpg */}
-    <Image
-      source={require("../assets/images/tin.jpeg")}
-      style={{
-        width: "100%",
-        height: 300,
-        resizeMode: "contain",
-        marginTop: 10,
-        marginBottom: 30,   // extra spacing after image
-      }}
-    />
-  </>
-)}
+              {/* TEXT WITH BIGGER HEADING */}
+              <Text style={[styles.paragraph, { marginVertical: 20 }]}>
+                <Text style={{ fontSize: 20, fontWeight: "800" }}>
+                  Accessories for Geiger Counting System:
+                </Text>{" "}
+                GM120 is a Halogen-quenched End Window G.M. detector supplied by
+                Nucleonix. It is suitable for general-purpose GM counting applications
+                and all G.M. experiments. Its operating voltage is approximately 500 V.
+                It has a very wide plateau length and a plateau slope better than 6% per
+                100 V. The detector is supplied in a cylindrical PVC enclosure with MHV
+                socket arrangement for applying HV bias.
+              </Text>
+
+              {/* BOTTOM IMAGE — tin.jpg */}
+              <Image
+                source={require("../assets/images/tin.jpeg")}
+                style={{
+                  width: "100%",
+                  height: 300,
+                  resizeMode: "contain",
+                  marginTop: 10,
+                  marginBottom: 30,   // extra spacing after image
+                }}
+              />
+            </>
+          )}
 
 
           {/* LEAD CASTLE – IMAGE ONLY, BIGGER */}
           {selectedSection === 'leadCastle' && (
             <>
-              
+
               <Image
                 source={require('../assets/images/leadcastle.jpeg')}
                 style={{

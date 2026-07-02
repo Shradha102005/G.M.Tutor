@@ -12,46 +12,17 @@ import {
   Modal,
   Pressable,
 } from 'react-native';
-import * as DocumentPicker from 'expo-document-picker';
-import { File } from 'expo-file-system';
 import { useRouter } from 'expo-router';
 import { LineChart } from 'react-native-chart-kit';
 import { captureRef } from 'react-native-view-shot';
 import * as MediaLibrary from 'expo-media-library';
-import * as XLSX from 'xlsx';
 
 
 
 
 const BOX_HEIGHT = 440;
 
-const normalizeHeader = (value) =>
-  (value ?? '').toString().trim().toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const findCountColumn = (rows) => {
-  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-    const row = rows[rowIndex] || [];
-    let countIndex = -1;
-
-    row.forEach((cell, cellIndex) => {
-      const header = normalizeHeader(cell);
-      if (countIndex === -1 && (header === 'count' || header === 'counts' || header === 'ni' || header === 'n')) {
-        countIndex = cellIndex;
-      }
-    });
-
-    if (countIndex !== -1) {
-      return { headerRowIndex: rowIndex, countIndex };
-    }
-  }
-
-  return null;
-};
-
-const formatCellText = (value) => {
-  if (value === null || value === undefined) return '';
-  return value.toString().trim();
-};
 
 // Default rows (10 rows initially, add more with Add Row button)
 const initialRows = Array.from({ length: 10 }).map((_, i) => [
@@ -104,76 +75,6 @@ export default function Screen6DataEntry() {
   const [t2, setT2] = useState('');
   const [e0, setE0] = useState(''); // E0 still present
 
-  const importExcelFile = async () => {
-    try {
-      const result = await DocumentPicker.getDocumentAsync({
-        type: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'],
-        copyToCacheDirectory: true,
-        multiple: false,
-      });
-
-      if (result.canceled) {
-        return;
-      }
-
-      const asset = result.assets?.[0];
-      if (!asset) {
-        Alert.alert('Import Error', 'Could not read the selected Excel file.');
-        return;
-      }
-
-      const workbookFile = new File(asset);
-      const base64 = await workbookFile.base64();
-      const workbook = XLSX.read(base64, { type: 'base64' });
-      const sheetName = workbook.SheetNames?.[0];
-
-      if (!sheetName) {
-        Alert.alert('Import Error', 'The workbook does not contain any sheets.');
-        return;
-      }
-
-      const sheet = workbook.Sheets[sheetName];
-      const sheetRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      const mapping = findCountColumn(sheetRows);
-
-      if (!mapping) {
-        Alert.alert('Import Error', 'Could not find a Count / Counts column in the selected sheet.');
-        return;
-      }
-
-      const importedCounts = sheetRows
-        .slice(mapping.headerRowIndex + 1)
-        .filter((row) => (row || []).some((cell) => formatCellText(cell) !== ''))
-        .map((row) => formatCellText(row[mapping.countIndex]))
-        .filter((value) => value !== '');
-
-      if (!importedCounts.length) {
-        Alert.alert('Import Error', 'No count values were found below the header row.');
-        return;
-      }
-
-      setRows((prev) => {
-        const next = importedCounts.map((count, index) => {
-          const bg = parseFloat(bgCps) || 0;
-          const parsedCount = parseFloat(count);
-          return [
-            String(index + 1),
-            '',
-            '',
-            count,
-            Number.isFinite(parsedCount) ? String(parsedCount - bg) : '',
-          ];
-        });
-
-        return next.length ? next : prev;
-      });
-
-      Alert.alert('Import Complete', `Loaded ${importedCounts.length} count value(s) from ${asset.name || 'the Excel file'}.`);
-    } catch (error) {
-      console.error('Excel import error:', error);
-      Alert.alert('Import Error', `Could not import the Excel file: ${error.message || error}`);
-    }
-  };
 
   // ---- Update a cell
   // Column indices now:
@@ -516,9 +417,6 @@ export default function Screen6DataEntry() {
 
           {/* Bottom buttons */}
           <View style={styles.bottomBtnRow}>
-            <TouchableOpacity style={styles.bigBtn} onPress={importExcelFile}>
-              <Text style={styles.bigBtnText}>Upload Excel</Text>
-            </TouchableOpacity>
             <TouchableOpacity style={styles.bigBtn} onPress={addRow}>
               <Text style={styles.bigBtnText}>Add Row</Text>
             </TouchableOpacity>

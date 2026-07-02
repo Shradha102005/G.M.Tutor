@@ -1,22 +1,19 @@
 // app/screen1_dataentry.js
-import React, { useMemo, useRef, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
-  Alert,
-  Image
-} from 'react-native';
-import * as DocumentPicker from 'expo-document-picker';
-import { File } from 'expo-file-system';
+import * as MediaLibrary from 'expo-media-library';
 import { useRouter } from 'expo-router';
+import { useMemo, useRef, useState } from 'react';
+import {
+  Alert,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
+} from 'react-native';
 import { LineChart } from 'react-native-chart-kit';
 import { captureRef } from 'react-native-view-shot';
-import * as MediaLibrary from 'expo-media-library';
-import * as XLSX from 'xlsx';
 
 const BOX_HEIGHT = 440;
 
@@ -25,64 +22,6 @@ const parseNumericInput = (value) => {
   if (!text) return null;
   const n = Number(text);
   return Number.isFinite(n) ? n : null;
-};
-
-const normalizeHeader = (value) => (value ?? '').toString().trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-
-const findImportColumns = (rows) => {
-  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-    const row = rows[rowIndex] || [];
-    let ehtIndex = -1;
-    let countIndex = -1;
-    let backgroundIndex = -1;
-
-    row.forEach((cell, cellIndex) => {
-      const header = normalizeHeader(cell);
-
-      if (ehtIndex === -1 && (header === 'hv' || header === 'eht' || header.includes('hv'))) {
-        ehtIndex = cellIndex;
-      }
-
-      if (countIndex === -1 && (header === 'count' || header === 'counts' || header === 'countreading' || header === 'readingcount')) {
-        countIndex = cellIndex;
-      }
-
-      if (backgroundIndex === -1 && (header === 'background' || header === 'bg' || header === 'bkg')) {
-        backgroundIndex = cellIndex;
-      }
-    });
-
-    if (ehtIndex !== -1 && countIndex !== -1) {
-      return { headerRowIndex: rowIndex, ehtIndex, countIndex, backgroundIndex };
-    }
-  }
-
-  return null;
-};
-
-const formatCellText = (value) => {
-  if (value === null || value === undefined) return '';
-  return value.toString().trim();
-};
-
-const buildRowsFromImportedSheet = (sheetRows, mapping) => {
-  const dataRows = sheetRows.slice(mapping.headerRowIndex + 1).filter((row) => {
-    const cells = row || [];
-    return cells.some((cell) => formatCellText(cell) !== '');
-  });
-
-  const nextRows = dataRows.map((row, index) => {
-    const eht = formatCellText(row[mapping.ehtIndex]);
-    const counts = formatCellText(row[mapping.countIndex]);
-    const background = mapping.backgroundIndex >= 0 ? formatCellText(row[mapping.backgroundIndex]) : '';
-    const countValue = parseNumericInput(counts);
-    const backgroundValue = parseNumericInput(background) || 0;
-    const corrected = countValue !== null ? String(countValue - backgroundValue) : '';
-
-    return [String(index + 1), eht, counts, background, corrected];
-  });
-
-  return nextRows;
 };
 
 // Default rows (10 rows initially, add more with Add Row button)
@@ -141,57 +80,6 @@ export default function Screen1DataEntry() {
   const addRow = () => {
     setRows(prev => [...prev, [String(prev.length + 1), '', '', '', '']]);
     setAutoCorrected(prev => [...prev, true]);
-  };
-
-  const importExcelFile = async () => {
-    try {
-      const result = await DocumentPicker.getDocumentAsync({
-        type: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'],
-        copyToCacheDirectory: true,
-        multiple: false,
-      });
-
-      if (result.canceled) {
-        return;
-      }
-
-      const asset = result.assets?.[0];
-      if (!asset?.uri) {
-        Alert.alert('Import Error', 'Could not read the selected Excel file.');
-        return;
-      }
-
-      const base64 = await new File(asset).base64();
-
-      const workbook = XLSX.read(base64, { type: 'base64' });
-      const sheetName = workbook.SheetNames?.[0];
-      if (!sheetName) {
-        Alert.alert('Import Error', 'The workbook does not contain any sheets.');
-        return;
-      }
-
-      const sheet = workbook.Sheets[sheetName];
-      const sheetRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      const mapping = findImportColumns(sheetRows);
-
-      if (!mapping) {
-        Alert.alert('Import Error', 'Could not find HV/EHT and Count columns in the selected sheet.');
-        return;
-      }
-
-      const importedRows = buildRowsFromImportedSheet(sheetRows, mapping);
-
-      setRows(importedRows);
-      setAutoCorrected(importedRows.map(() => true));
-
-      Alert.alert(
-        'Import Complete',
-        `Loaded ${importedRows.length} row(s) from ${asset.name || 'the Excel file'}.`
-      );
-    } catch (error) {
-      console.error('Excel import error:', error);
-      Alert.alert('Import Error', `Could not import the Excel file: ${error.message || error}`);
-    }
   };
 
   const deleteRow = () => {
@@ -276,7 +164,8 @@ export default function Screen1DataEntry() {
   const effectiveV2 = useMemo(() => {
     const manual = parseNumericInput(v2);
     if (manual !== null) return manual;
-    return validPoints.length ? validPoints[validPoints.length - 1].v : null;
+    // Default: second-to-last valid point (last - 1)
+    return validPoints.length >= 2 ? validPoints[validPoints.length - 2].v : null;
   }, [v2, validPoints]);
 
   // Computations
@@ -413,10 +302,9 @@ export default function Screen1DataEntry() {
                     />
 
                     <TextInput
-                      style={styles.inputCell}
+                      style={[styles.inputCell, styles.readOnly]}
                       value={r[4]}
-                      onChangeText={t => updateCell(t, i, 4)}
-                      keyboardType="numeric"
+                      editable={false}
                     />
                   </View>
                 ))}
@@ -426,9 +314,6 @@ export default function Screen1DataEntry() {
 
           {/* Buttons */}
           <View style={styles.controlsRow}>
-            <TouchableOpacity style={styles.bigBtn} onPress={importExcelFile}>
-              <Text style={styles.bigBtnText}>Upload Excel</Text>
-            </TouchableOpacity>
 
             <TouchableOpacity style={styles.bigBtn} onPress={addRow}>
               <Text style={styles.bigBtnText}>Add Row</Text>
@@ -524,17 +409,17 @@ export default function Screen1DataEntry() {
           <View style={styles.computeWrap}>
             <View style={styles.compItem}>
               <Text style={styles.vLabel}>Plateau Length (V)</Text>
-              <TextInput style={styles.vInput} editable={false} value={plateauLength} />
+              <TextInput style={[styles.vInput, styles.readOnly]} editable={false} value={plateauLength} />
             </View>
 
             <View style={styles.compItem}>
               <Text style={styles.vLabel}>Slope (%/100V)</Text>
-              <TextInput style={styles.vInput} editable={false} value={slopePercent} />
+              <TextInput style={[styles.vInput, styles.readOnly]} editable={false} value={slopePercent} />
             </View>
 
             <View style={styles.compItem}>
               <Text style={styles.vLabel}>Operating Voltage (V)</Text>
-              <TextInput style={styles.vInput} editable={false} value={operatingVoltage} />
+              <TextInput style={[styles.vInput, styles.readOnly]} editable={false} value={operatingVoltage} />
             </View>
           </View>
 

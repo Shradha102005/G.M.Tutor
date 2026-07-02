@@ -1,8 +1,6 @@
 // app/screen2_dataentry.js
 
 import * as MediaLibrary from 'expo-media-library';
-import * as DocumentPicker from 'expo-document-picker';
-import { File } from 'expo-file-system';
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import {
@@ -17,39 +15,13 @@ import {
 } from 'react-native';
 import { LineChart } from 'react-native-chart-kit';
 import { captureRef } from 'react-native-view-shot';
-import * as XLSX from 'xlsx';
+
 
 const BOX_HEIGHT = 440;
 const GRAPH_TOP_OFFSET = 47;
 const FIXED_ROW_COUNT = 10;
 
-const normalizeHeader = (value) =>
-  (value ?? '').toString().trim().toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const findCountColumn = (rows) => {
-  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-    const row = rows[rowIndex] || [];
-    let countIndex = -1;
-
-    row.forEach((cell, cellIndex) => {
-      const header = normalizeHeader(cell);
-      if (countIndex === -1 && (header === 'count' || header === 'counts' || header === 'correctedcount' || header === 'correctedcounts' || header === 'npreset')) {
-        countIndex = cellIndex;
-      }
-    });
-
-    if (countIndex !== -1) {
-      return { headerRowIndex: rowIndex, countIndex };
-    }
-  }
-
-  return null;
-};
-
-const formatCellText = (value) => {
-  if (value === null || value === undefined) return '';
-  return value.toString().trim();
-};
 
 // Default fixed 10 rows (add more with Add Row button)
 const initialRows = Array.from({ length: FIXED_ROW_COUNT }).map((_, i) => ({
@@ -167,75 +139,6 @@ export default function Screen2DataEntry() {
     }]);
   };
 
-  const importExcelFile = async () => {
-    try {
-      const result = await DocumentPicker.getDocumentAsync({
-        type: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'],
-        copyToCacheDirectory: true,
-        multiple: false,
-      });
-
-      if (result.canceled) {
-        return;
-      }
-
-      const asset = result.assets?.[0];
-      if (!asset?.uri) {
-        Alert.alert('Import Error', 'Could not read the selected Excel file.');
-        return;
-      }
-
-      const base64 = await new File(asset).base64();
-
-      const workbook = XLSX.read(base64, { type: 'base64' });
-      const sheetName = workbook.SheetNames?.[0];
-
-      if (!sheetName) {
-        Alert.alert('Import Error', 'The workbook does not contain any sheets.');
-        return;
-      }
-
-      const sheet = workbook.Sheets[sheetName];
-      const sheetRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      const mapping = findCountColumn(sheetRows);
-
-      if (!mapping) {
-        Alert.alert('Import Error', 'Could not find a Count / Counts / N(preset) column in the selected sheet.');
-        return;
-      }
-
-      const importedRows = sheetRows
-        .slice(mapping.headerRowIndex + 1)
-        .filter((row) => (row || []).some((cell) => formatCellText(cell) !== ''))
-        .map((row, index) => {
-          const countValue = formatCellText(row[mapping.countIndex]);
-
-          return {
-            sn: String(index + 1),
-            d: '',
-            N: countValue,
-            R: '',
-            C: '',
-            invd2: '',
-            logd: '',
-            logR: '',
-            manualR: false,
-          };
-        });
-
-      const nextRows = importedRows.map((row) => recomputeRow({ ...row }));
-
-      setRows(nextRows);
-
-      Alert.alert(
-        'Import Complete',
-        `Loaded ${importedRows.length} row(s) from ${asset.name || 'the Excel file'}.`
-      );
-    } catch (error) {
-      console.error('Excel import error:', error);
-      Alert.alert('Import Error', `Could not import the Excel file: ${error.message || error}`);
-    }
-  };
 
   const deleteRow = () => {
     setRows(prev => {
@@ -478,17 +381,7 @@ export default function Screen2DataEntry() {
                         onChangeText={(t) => updateCell(t, idx, 'N')}
                       />
 
-                      <TextInput
-                        style={styles.inputCell}
-                        keyboardType="numeric"
-                        value={r.R}
-                        onChangeText={(t) => updateManualR(t, idx)}
-                        onBlur={() =>
-                          setRows((prev) =>
-                            prev.map((row, i) => (i !== idx ? row : recomputeRow(row)))
-                          )
-                        }
-                      />
+                      <Text style={[styles.cell, styles.readOnly]}>{r.R}</Text>
 
                       <Text style={[styles.cell, styles.readOnly]}>{r.C}</Text>
                       <Text style={[styles.cell, styles.readOnly]}>{r.invd2}</Text>
@@ -502,9 +395,6 @@ export default function Screen2DataEntry() {
 
           {/* Bottom buttons */}
           <View style={styles.controlsRow}>
-            <TouchableOpacity style={styles.bigBtn} onPress={importExcelFile}>
-              <Text style={styles.bigBtnText}>Upload Excel</Text>
-            </TouchableOpacity>
 
             <TouchableOpacity style={styles.bigBtn} onPress={addRow}>
               <Text style={styles.bigBtnText}>Add Row</Text>

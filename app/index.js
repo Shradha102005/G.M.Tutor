@@ -1,16 +1,49 @@
 import React, { useEffect } from "react";
 import { View, Image, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import { getDeviceId, checkDeviceAuthorization } from "../services/deviceAuthService";
 
 export default function Index() {
   const router = useRouter();
   
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace("/home"); // move to renamed home.js
-    }, 2800); // show for 2.8 seconds
+    let isMounted = true;
 
-    return () => clearTimeout(timer);
+    const runStartup = async () => {
+      const start = Date.now();
+      let authorized = false;
+      let id = "Error reading device ID";
+
+      try {
+        id = await getDeviceId();
+        const result = await checkDeviceAuthorization(id);
+        authorized = result.authorized;
+      } catch (error) {
+        // Silently handle outer errors
+      }
+
+      const elapsed = Date.now() - start;
+      const remainingDelay = Math.max(0, 2800 - elapsed);
+      
+      setTimeout(() => {
+        if (!isMounted) return;
+        
+        if (authorized) {
+          router.replace("/home");
+        } else {
+          router.replace({
+            pathname: "/unauthorized",
+            params: { deviceId: id }
+          });
+        }
+      }, remainingDelay);
+    };
+
+    runStartup();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (

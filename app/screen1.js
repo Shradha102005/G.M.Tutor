@@ -126,7 +126,7 @@ export default function Screen1() {
               </Text>
 
               <Text style={styles.sectionTitle}>EQUIPMENT REQUIRED</Text>
-              <Text style={styles.paragraph}>• G.M. Counting System GC601A/GC602A</Text>
+              <Text style={styles.paragraph}>• G.M. Counting System GC603T</Text>
 
               <Text style={styles.sectionTitle}>PROCEDURE</Text>
               <Text style={styles.paragraph}>• Make the connection between the counting system...</Text>
@@ -181,27 +181,35 @@ export default function Screen1() {
               <View style={styles.chartBox}>
                 <Text style={styles.chartTitle}>G.M. Characteristics</Text>
 
-                <LineChart
-                  data={{
-                    labels: xValues.map(String),
-                    datasets: [{ data: yValues }],
-                  }}
-                  width={Dimensions.get('window').width * 0.62}
-                  height={190}
-                  chartConfig={{
-                    backgroundGradientFrom: '#fff',
-                    backgroundGradientTo: '#fff',
-                    decimalPlaces: 0,
-                    color: () => '#000',
-                    labelColor: () => '#000',
-                    propsForDots: { r: '3', strokeWidth: '1', stroke: '#000', fill: '#000' },
-                  }}
-                  withShadow={false}
-                  withInnerLines={false}
-                  withOuterLines
-                  bezier={false}
-                  style={{ alignSelf: 'center' }}
-                />
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                  <LineChart
+                    data={{
+                      labels: xValues.map(String),
+                      datasets: [{ data: yValues }],
+                    }}
+                    width={Math.max(Dimensions.get('window').width * 0.62, xValues.length * 80)}
+                    height={320}
+                    chartConfig={{
+                      backgroundGradientFrom: '#fff',
+                      backgroundGradientTo: '#fff',
+                      decimalPlaces: 0,
+                      color: () => '#000',
+                      labelColor: () => '#000',
+                      propsForDots: { r: '4', strokeWidth: '2', stroke: '#000', fill: '#000' },
+                      propsForVerticalLabels: { fontSize: 11, rotation: -45 },
+                      propsForHorizontalLabels: { fontSize: 12 },
+                    }}
+                    withShadow={false}
+                    withInnerLines={true}
+                    withOuterLines
+                    withVerticalLines={true}
+                    withHorizontalLines={true}
+                    bezier={false}
+                    style={{ alignSelf: 'center' }}
+                    verticalLabelRotation={30}
+                    fromZero={false}
+                  />
+                </ScrollView>
 
                 <View style={styles.axisLabels}>
                   <Text style={styles.yLabel}>Corrected Counts (30 s)</Text>
@@ -239,11 +247,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, fontWeight: 'bold', textAlign: 'center', textDecorationLine: 'underline' },
   sectionTitle: { fontSize: 20, fontWeight: 'bold', marginTop: 10, marginBottom: 10 },
   paragraph: { fontSize: 16, marginBottom: 10 },
-  chartBox: { marginTop: 20, padding: 10, borderWidth: 1, borderColor: '#000', backgroundColor: '#fff' },
+  chartBox: { marginTop: 20, padding: 10, borderWidth: 1, borderColor: '#000', backgroundColor: '#fff', overflow: 'hidden' },
   chartTitle: { textAlign: 'center', fontWeight: 'bold', marginBottom: 10, fontSize: 16 },
   axisLabels: { marginTop: 8, alignItems: 'center' },
   xLabel: { fontSize: 14, fontWeight: 'bold' },
-  yLabel: { position: 'absolute', left: -150, top: 100, transform: [{ rotate: '-90deg' }], fontSize: 14, fontWeight: 'bold' },
+  yLabel: { position: 'absolute', left: -150, top: 160, transform: [{ rotate: '-90deg' }], fontSize: 14, fontWeight: 'bold' },
   topBar: { flexDirection: 'row', height: 80, width: '100%' },
   topLeft: { flex: 1, backgroundColor: '#d0cfcfff', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 },
   brand: { fontSize: 38, fontWeight: '700' },

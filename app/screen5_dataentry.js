@@ -1,46 +1,52 @@
-// app/efficiency_dataentry.js
+// app/screen5_dataentry.js
+import * as MediaLibrary from 'expo-media-library';
+import { useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  TextInput,
-  Image,
   Alert,
+  Image,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
 import { captureRef } from 'react-native-view-shot';
-import * as MediaLibrary from 'expo-media-library';
 
 const TITLE = 'Efficiency Of GM Detector';
 const PANEL_HEIGHT = 340;
+
+
 
 export default function DataEntryScreen() {
   const router = useRouter();
   const contentRef = useRef(null);
 
+  // ── Gamma left-panel state ────────────────────────────────────────────────
   const [T, setT] = useState('');
   const [Nb, setNb] = useState('');
   const [Ns, setNs] = useState('');
+  const [nnsVal, setNnsVal] = useState('');
+
+  // ── Gamma right-panel state (eta / fraction) ──────────────────────────────
   const [geomFrac, setGeomFrac] = useState('');
   const [Ag, setAg] = useState('');
-
-  const [nnsVal, setNnsVal] = useState('');
   const [regVal, setRegVal] = useState('');
   const [egVal, setEgVal] = useState('');
 
-  // Beta source states
+  // ── Beta left-panel state ─────────────────────────────────────────────────
   const [betaTb, setBetaTb] = useState('');
   const [betaNb, setBetaNb] = useState('');
   const [betaNs, setBetaNs] = useState('');
-  const [betaAb, setBetaAb] = useState('');
-
   const [betaCpsVal, setBetaCpsVal] = useState('');
+
+  // ── Beta right-panel state ────────────────────────────────────────────────
+  const [betaAb, setBetaAb] = useState('');
   const [betaDpsVal, setBetaDpsVal] = useState('');
   const [betaEbVal, setBetaEbVal] = useState('');
 
-  // Calculate only Nns (left panel)
+  // ── Calculations ──────────────────────────────────────────────────────────
+
   const handleCalculateLeft = () => {
     const t = Number(T);
     const nb = Number(Nb);
@@ -55,25 +61,19 @@ export default function DataEntryScreen() {
   };
 
   const handleClearLeft = () => {
-    setT('');
-    setNb('');
-    setNs('');
-    setNnsVal('');
+    setT(''); setNb(''); setNs(''); setNnsVal('');
   };
 
-  // Calculate Reg and Eg (right panel)
   const handleCalculateRight = () => {
-    const g = Number(geomFrac); // this is (d² / 16D²)
-    const ag = Number(Ag);      // activity A
+    const g = Number(geomFrac);
+    const ag = Number(Ag);
 
-    // 🔁 CHANGED: Reg = A × (d² / 16D²)
     let reg = NaN;
     if (isFinite(g) && g > 0 && isFinite(ag) && ag > 0) {
       reg = ag * g;
     }
     setRegVal(isFinite(reg) ? reg.toFixed(2) : '');
 
-    // same logic as before to get Nns
     let nnsNumber = null;
     if (nnsVal !== '') {
       const parsed = Number(nnsVal);
@@ -88,8 +88,6 @@ export default function DataEntryScreen() {
       }
     }
 
-    // 🔁 CHANGED: Eg = [Nns / Reg] × 100
-    // (numerically same as your old formula, since Reg = Ag × geomFrac now)
     if (nnsNumber != null && isFinite(reg) && reg > 0) {
       const eg = (nnsNumber / reg) * 100;
       setEgVal(isFinite(eg) ? eg.toFixed(2) : '');
@@ -99,10 +97,7 @@ export default function DataEntryScreen() {
   };
 
   const handleClearRight = () => {
-    setGeomFrac('');
-    setAg('');
-    setRegVal('');
-    setEgVal('');
+    setGeomFrac(''); setAg(''); setRegVal(''); setEgVal('');
   };
 
   const handleClearAll = () => {
@@ -119,7 +114,6 @@ export default function DataEntryScreen() {
     ]);
   };
 
-  // Calculate CPS and Eb for beta source (left-bottom panel)
   const handleCalculateBetaLeft = () => {
     const tb = Number(betaTb);
     const nb = Number(betaNb);
@@ -134,24 +128,16 @@ export default function DataEntryScreen() {
   };
 
   const handleClearBetaLeft = () => {
-    setBetaTb('');
-    setBetaNb('');
-    setBetaNs('');
-    setBetaCpsVal('');
+    setBetaTb(''); setBetaNb(''); setBetaNs(''); setBetaCpsVal('');
   };
 
-  // Calculate DPS and Eb for beta source (right-bottom panel)
   const handleCalculateBetaRight = () => {
     const ab = Number(betaAb);
 
-    // DPS = Activity in disintegrations per second
     let dps = NaN;
-    if (isFinite(ab) && ab > 0) {
-      dps = ab;
-    }
+    if (isFinite(ab) && ab > 0) dps = ab;
     setBetaDpsVal(isFinite(dps) ? dps.toFixed(2) : '');
 
-    // Get CPS (either from input or calculate)
     let cpsNumber = null;
     if (betaCpsVal !== '') {
       const parsed = Number(betaCpsVal);
@@ -166,7 +152,6 @@ export default function DataEntryScreen() {
       }
     }
 
-    // Absolute Efficiency: Eb = [CPS / DPS] × 100
     if (cpsNumber != null && isFinite(dps) && dps > 0) {
       const eb = (cpsNumber / dps) * 100;
       setBetaEbVal(isFinite(eb) ? eb.toFixed(2) : '');
@@ -176,15 +161,13 @@ export default function DataEntryScreen() {
   };
 
   const handleClearBetaRight = () => {
-    setBetaAb('');
-    setBetaDpsVal('');
-    setBetaEbVal('');
+    setBetaAb(''); setBetaDpsVal(''); setBetaEbVal('');
   };
 
   const saveImage = async () => {
     try {
       if (!contentRef.current) {
-        Alert.alert("Error", "Content not ready for capture.");
+        Alert.alert('Error', 'Content not ready for capture.');
         return;
       }
 
@@ -195,13 +178,12 @@ export default function DataEntryScreen() {
 
       const permission = await MediaLibrary.requestPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert("Permission Required", "Please allow media access to save the image.");
+        Alert.alert('Permission Required', 'Please allow media access to save the image.');
         return;
       }
 
       const asset = await MediaLibrary.createAssetAsync(uri);
       await MediaLibrary.createAlbumAsync('GM Lab', asset, false).catch(() => null);
-
       Alert.alert('Saved Successfully', 'Image saved to device gallery.');
     } catch (error) {
       console.error('SAVE ERROR:', error);
@@ -226,9 +208,13 @@ export default function DataEntryScreen() {
       <View style={styles.topSeparator} />
 
       <View style={styles.captureArea}>
-        {/* Two Pane Layout */}
+        {/* ── GAMMA SOURCE SECTION ─────────────────────────────────────── */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>GAMMA SOURCE - Intrinsic Efficiency</Text>
+        </View>
+
         <View style={[styles.content, styles.gammaContent]}>
-          {/* LEFT PANEL */}
+          {/* LEFT PANEL – Gamma measurements */}
           <View style={styles.pane}>
             <View style={[styles.panel, styles.gammaPanel]}>
               <Field
@@ -267,7 +253,7 @@ export default function DataEntryScreen() {
 
           <View style={styles.midGap} />
 
-          {/* RIGHT PANEL */}
+          {/* RIGHT PANEL – Gamma eta / efficiency */}
           <View style={styles.pane}>
             <View style={[styles.panel, styles.gammaPanel]}>
               <Field
@@ -303,16 +289,13 @@ export default function DataEntryScreen() {
           </View>
         </View>
 
-        {/* BETA SOURCE SECTION TITLE AND PANELS */}
-        <View style={{ paddingHorizontal: 14, paddingTop: 10 }}>
-          <Text style={{ fontSize: 16, fontWeight: '700', marginBottom: 6, color: '#000' }}>
-            BETA SOURCE - Intrinsic Efficiency
-          </Text>
+        {/* ── BETA SOURCE SECTION ──────────────────────────────────────── */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>BETA SOURCE - Intrinsic Efficiency</Text>
         </View>
 
-        {/* Two Pane Layout - BETA */}
         <View style={[styles.content, styles.betaContent]} collapsable={false}>
-          {/* LEFT PANEL - BETA */}
+          {/* LEFT PANEL – Beta measurements */}
           <View style={styles.pane}>
             <View style={[styles.panel, styles.betaPanel]}>
               <Field
@@ -351,7 +334,7 @@ export default function DataEntryScreen() {
 
           <View style={styles.midGap} />
 
-          {/* RIGHT PANEL - BETA */}
+          {/* RIGHT PANEL – Beta eta / efficiency */}
           <View style={styles.pane}>
             <View style={[styles.panel, styles.betaPanel]}>
               <Field
@@ -370,16 +353,18 @@ export default function DataEntryScreen() {
               />
 
               <View style={styles.panelButtonWrap}>
-                <TouchableOpacity style={[styles.btn, styles.closeBtn]} onPress={handleCalculateBetaRight}>
-                  <Text style={styles.btnText}>Calculate</Text>
+                <TouchableOpacity style={[styles.btn, styles.closeBtn, { paddingVertical: 11, paddingHorizontal: 20 }]} onPress={handleCalculateBetaRight}>
+                  <Text style={[styles.btnText, { fontSize: 15 }]}>Calculate</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.btn, styles.closeBtn]} onPress={handleClearBetaRight}>
-                  <Text style={styles.btnText}>Clear</Text>
+                <TouchableOpacity style={[styles.btn, styles.closeBtn, { paddingVertical: 11, paddingHorizontal: 20 }]} onPress={handleClearBetaRight}>
+                  <Text style={[styles.btnText, { fontSize: 15 }]}>Clear</Text>
                 </TouchableOpacity>
               </View>
             </View>
           </View>
         </View>
+
+        {/* ── Bottom action row ─────────────────────────────────────────── */}
         <View className="actionsRow" style={styles.actionsRow}>
           <TouchableOpacity style={[styles.btn, styles.closeBtn]} onPress={handleClearAll}>
             <Text style={styles.btnText}>Clear All</Text>
@@ -443,6 +428,17 @@ const styles = StyleSheet.create({
   logo: { width: 70, height: 70 },
   topSeparator: { height: 2, backgroundColor: '#000', width: '100%' },
 
+  sectionHeader: {
+    paddingHorizontal: 14,
+    paddingTop: 8,
+    paddingBottom: 4,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#000',
+  },
+
   content: {
     flexDirection: 'row',
     paddingHorizontal: 8,
@@ -452,7 +448,6 @@ const styles = StyleSheet.create({
   gammaContent: { flexShrink: 0 },
   betaContent: { flexShrink: 0 },
   pane: { flex: 1 },
-  panelWrap: { paddingBottom: 8 },
   panel: {
     height: PANEL_HEIGHT,
     backgroundColor: '#fff',
@@ -462,8 +457,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 8,
   },
-  gammaPanel: { height: 285 },
-  betaPanel: { height: 268 },
+  gammaPanel: { height: 268 },
+  betaPanel: { height: 278 },
   midGap: { width: 8 },
   row: { flexDirection: 'row', alignItems: 'center', marginBottom: 8, gap: 6 },
   label: { flex: 1, fontSize: 13, fontWeight: '600', color: '#000', paddingRight: 4 },
@@ -487,6 +482,7 @@ const styles = StyleSheet.create({
     paddingTop: 6,
     flexDirection: 'row',
     gap: 6,
+    flexWrap: 'wrap',
   },
   actionsRow: {
     flexDirection: 'row',
@@ -496,7 +492,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
     marginTop: 0,
   },
-  btn: { paddingVertical: 7, paddingHorizontal: 16, borderRadius: 9 },
+  btn: { paddingVertical: 7, paddingHorizontal: 14, borderRadius: 9 },
   closeBtn: { backgroundColor: '#808080' },
-  btnText: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  btnText: { color: '#fff', fontWeight: '800', fontSize: 13 },
 });

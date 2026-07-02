@@ -1,52 +1,21 @@
-import React, { useMemo, useRef, useState } from 'react';
+import * as MediaLibrary from 'expo-media-library';
+import { useRouter } from 'expo-router';
+import { useMemo, useRef, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
   Alert,
   Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import * as DocumentPicker from 'expo-document-picker';
-import { useRouter } from 'expo-router';
 import { LineChart } from 'react-native-chart-kit';
+import { Circle, Svg } from 'react-native-svg';
 import { captureRef } from 'react-native-view-shot';
-import * as MediaLibrary from 'expo-media-library';
-import { Svg, Circle } from 'react-native-svg';
-import { File } from 'expo-file-system';
-import * as XLSX from 'xlsx';
 
 const BOX_HEIGHT = 440;
-
-const normalizeHeader = (value) =>
-  (value ?? '').toString().trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-
-const findCountColumn = (rows) => {
-  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-    const row = rows[rowIndex] || [];
-    let countIndex = -1;
-
-    row.forEach((cell, cellIndex) => {
-      const header = normalizeHeader(cell);
-      if (countIndex === -1 && (header === 'count' || header === 'counts' || header === 'countreading')) {
-        countIndex = cellIndex;
-      }
-    });
-
-    if (countIndex !== -1) {
-      return { headerRowIndex: rowIndex, countIndex };
-    }
-  }
-
-  return null;
-};
-
-const formatCellText = (value) => {
-  if (value === null || value === undefined) return '';
-  return value.toString().trim();
-};
 
 const initialRows = Array.from({ length: 10 }).map((_, i) => [
   String(i + 1), // 0: S.No.
@@ -60,7 +29,7 @@ const initialRows = Array.from({ length: 10 }).map((_, i) => [
 export default function Screen7DataEntry() {
   const router = useRouter();
   const contentRef = useRef(null);
-  
+
   const [rows, setRows] = useState(initialRows);
   const [bgPerMin, setBgPerMin] = useState('');
   const [graphBoxWidth, setGraphBoxWidth] = useState(0);
@@ -68,71 +37,6 @@ export default function Screen7DataEntry() {
   const [iOverIo, setIOverIo] = useState('');
   const [halfLife, setHalfLife] = useState('');
   const [decayConstant, setDecayConstant] = useState('');
-
-  const importExcelFile = async () => {
-    try {
-      const result = await DocumentPicker.getDocumentAsync({
-        type: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'],
-        copyToCacheDirectory: true,
-        multiple: false,
-      });
-
-      if (result.canceled) {
-        return;
-      }
-
-      const asset = result.assets?.[0];
-      if (!asset) {
-        Alert.alert('Import Error', 'Could not read the selected Excel file.');
-        return;
-      }
-
-      const workbookFile = new File(asset);
-      const base64 = await workbookFile.base64();
-      const workbook = XLSX.read(base64, { type: 'base64' });
-      const sheetName = workbook.SheetNames?.[0];
-
-      if (!sheetName) {
-        Alert.alert('Import Error', 'The workbook does not contain any sheets.');
-        return;
-      }
-
-      const sheet = workbook.Sheets[sheetName];
-      const sheetRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      const mapping = findCountColumn(sheetRows);
-
-      if (!mapping) {
-        Alert.alert('Import Error', 'Could not find a Count / Counts column in the selected sheet.');
-        return;
-      }
-
-      const importedCounts = sheetRows
-        .slice(mapping.headerRowIndex + 1)
-        .filter((row) => (row || []).some((cell) => formatCellText(cell) !== ''))
-        .map((row) => formatCellText(row[mapping.countIndex]))
-        .filter((value) => value !== '');
-
-      if (!importedCounts.length) {
-        Alert.alert('Import Error', 'No count values were found below the header row.');
-        return;
-      }
-
-      const nextRows = importedCounts.map((count, index) => [
-        String(index + 1),
-        '',
-        '',
-        count,
-        '',
-        '',
-      ]);
-
-      setRows(nextRows);
-      Alert.alert('Import Complete', `Loaded ${importedCounts.length} count value(s) from ${asset.name || 'the Excel file'}.`);
-    } catch (error) {
-      console.error('Excel import error:', error);
-      Alert.alert('Import Error', `Could not import the Excel file: ${error.message || error}`);
-    }
-  };
 
   const handleDecimalInput = (setter, next, maxDecimals = 4) => {
     const normalized = (next || '').replace(',', '.').trim();
@@ -211,21 +115,21 @@ export default function Screen7DataEntry() {
     return rows.map(r => {
       const tSec = parseFloat(r[1]);
       const countsReading = parseFloat(r[3]);
-      
+
       let corrected = r[4];
       let lnN = r[5];
-      
+
       const durationMin = parseFloat(r[2]);
-      
+
       if (Number.isFinite(countsReading)) {
         const cpsPerMin = Number.isFinite(durationMin) && durationMin > 0
           ? countsReading / durationMin
           : countsReading;
 
         const correctedVal = cpsPerMin - numericBG;
-        
+
         corrected = Number.isFinite(correctedVal) ? correctedVal.toFixed(2) : r[4];
-        
+
         if (correctedVal > 0) {
           lnN = Math.log(correctedVal).toFixed(2);
         } else {
@@ -280,16 +184,16 @@ export default function Screen7DataEntry() {
   // Safeguard against non-finite values that cause SVG path errors
   const safeGraphData = useMemo(() => {
     if (!graphData.values.length) return { labels: [], values: [], lineYs: [] };
-    
+
     // Filter out any non-finite values
     const validIndices = graphData.values
       .map((v, i) => Number.isFinite(v) && Number.isFinite(graphData.lineYs[i]) ? i : -1)
       .filter(i => i >= 0);
-    
+
     if (validIndices.length === 0) {
       return { labels: ['1'], values: [0], lineYs: [0] };
     }
-    
+
     return {
       labels: validIndices.map(i => graphData.labels[i]),
       values: validIndices.map(i => graphData.values[i]),
@@ -306,7 +210,7 @@ export default function Screen7DataEntry() {
       Alert.alert('Error', 'Enter a valid positive Half-life (T½).');
       return;
     }
-    const lambda = 0.693 / t; 
+    const lambda = 0.693 / t;
     setDecayConstant(lambda.toFixed(4));
   };
 
@@ -373,7 +277,7 @@ export default function Screen7DataEntry() {
                 'Corrected Counts / min',
                 'Log N',
               ].map((h, i) => (
-                <Text key={i} style={[styles.cell, styles.headCell]}>
+                <Text key={i} style={[styles.cell, styles.headCell, i === 0 ? styles.cellSno : styles.cellData]}>
                   {h}
                 </Text>
               ))}
@@ -387,13 +291,13 @@ export default function Screen7DataEntry() {
               {rows.map((r, rIdx) => (
                 <View key={rIdx} style={styles.row}>
                   {/* S.No. */}
-                  <Text style={[styles.cell, styles.readOnly]}>
+                  <Text style={[styles.cell, styles.cellSno, styles.readOnly]}>
                     {computedRows[rIdx][0]}
                   </Text>
 
                   {/* Elapsed Time (s) - editable */}
                   <TextInput
-                    style={styles.inputCell}
+                    style={[styles.inputCell, styles.cellData]}
                     keyboardType="numeric"
                     value={rows[rIdx][1]}
                     onChangeText={t => updateCell(t, rIdx, 1)}
@@ -401,7 +305,7 @@ export default function Screen7DataEntry() {
 
                   {/* Duration (min) - AUTO, read-only */}
                   <TextInput
-                    style={[styles.inputCell, styles.readOnly]}
+                    style={[styles.inputCell, styles.cellData, styles.readOnly]}
                     keyboardType="numeric"
                     value={rows[rIdx][2]}
                     editable={false}
@@ -409,7 +313,7 @@ export default function Screen7DataEntry() {
 
                   {/* Counts Reading */}
                   <TextInput
-                    style={styles.inputCell}
+                    style={[styles.inputCell, styles.cellData]}
                     keyboardType="numeric"
                     value={rows[rIdx][3]}
                     onChangeText={t => updateCell(t, rIdx, 3)}
@@ -417,7 +321,7 @@ export default function Screen7DataEntry() {
 
                   {/* Corrected Counts / min - Computed */}
                   <TextInput
-                    style={[styles.inputCell, styles.readOnly]}
+                    style={[styles.inputCell, styles.cellData, styles.readOnly]}
                     keyboardType="numeric"
                     value={computedRows[rIdx][4]}
                     editable={false}
@@ -425,7 +329,7 @@ export default function Screen7DataEntry() {
 
                   {/* Log N - Computed */}
                   <TextInput
-                    style={[styles.inputCell, styles.readOnly]}
+                    style={[styles.inputCell, styles.cellData, styles.readOnly]}
                     keyboardType="numeric"
                     value={computedRows[rIdx][5]}
                     editable={false}
@@ -437,7 +341,6 @@ export default function Screen7DataEntry() {
 
           <View style={styles.controlsRow}>
             {[
-              ['Upload Excel', importExcelFile],
               ['Add Row', addRow],
               ['Delete Row', deleteRow],
               ['Clear', clearTable],
@@ -468,10 +371,10 @@ export default function Screen7DataEntry() {
                       { data: safeGraphData.values, strokeWidth: 0, color: () => 'rgba(0,0,0,0)' },
                       safeGraphData.lineYs.length
                         ? {
-                            data: safeGraphData.lineYs,
-                            strokeWidth: 2.5,
-                            color: () => 'rgba(0,0,0,1)',
-                          }
+                          data: safeGraphData.lineYs,
+                          strokeWidth: 2.5,
+                          color: () => 'rgba(0,0,0,1)',
+                        }
                         : { data: [], color: () => 'rgba(0,0,0,0)' },
                     ],
                   }}
@@ -563,12 +466,12 @@ export default function Screen7DataEntry() {
               <Text style={styles.unitText}>/ unit T</Text>
             </View>
 
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 2 }}>
+            <View style={{ flexDirection: 'row', gap: 12, marginTop: 4, marginLeft: 2 }}>
               <TouchableOpacity style={styles.smallCalcBtn} onPress={computeDecay} activeOpacity={0.7}>
-                <Text style={styles.bigBtnText}>Calculate</Text>
+                <Text style={styles.calcBtnText}>Calculate</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.smallCalcBtn} onPress={clearDecayConstant} activeOpacity={0.7}>
-                <Text style={styles.bigBtnText}>Clear</Text>
+                <Text style={styles.calcBtnText}>Clear</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -630,28 +533,30 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     overflow: 'hidden',
   },
-  row: { flexDirection: 'row' },
+  row: { flexDirection: 'row', width: '100%' },
   headRow: { backgroundColor: '#a6a6a6' },
   cell: {
-    width: 95,
+    width: '18%',
     paddingVertical: 10,
-    paddingHorizontal: 3,
+    paddingHorizontal: 4,
     borderWidth: 1,
     borderColor: '#dcdcdc',
     textAlign: 'center',
     fontWeight: '700',
-    fontSize: 10,
+    fontSize: 11,
   },
-  headCell: { fontSize: 10 },
+  cellSno: { width: '10%' },
+  cellData: { width: '18%' },
+  headCell: { fontSize: 13 },
   inputCell: {
-    width: 95,
+    width: '18%',
     paddingVertical: 10,
-    paddingHorizontal: 3,
+    paddingHorizontal: 4,
     borderWidth: 1,
     borderColor: '#dcdcdc',
     textAlign: 'center',
     backgroundColor: '#fff',
-    fontSize: 10,
+    fontSize: 11,
   },
   readOnly: { backgroundColor: '#eee' },
   controlsRow: {
@@ -668,12 +573,13 @@ const styles = StyleSheet.create({
   },
   smallCalcBtn: {
     backgroundColor: '#808080',
-    paddingVertical: 6,
-    paddingHorizontal: 15,
-    borderRadius: 6,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    borderRadius: 8,
     alignSelf: 'flex-start',
   },
   bigBtnText: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  calcBtnText: { color: '#fff', fontWeight: '800', fontSize: 14 },
   rightPane: { width: '54%', padding: 10, backgroundColor: '#F7F1BE' },
   graphBox: {
     backgroundColor: '#fff',
